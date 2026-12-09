@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社区餐站 · 编排员</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="page-editor">
+  <header class="topbar">
+    <h1>编排员 · 公告编辑</h1>
+    <nav class="surface-nav" aria-label="演示界面">
+      <a href="/editor.html" aria-current="page">编排员</a>
+      <a href="/reviewer.html">值班员</a>
+      <a href="/terminal.html">终端</a>
+    </nav>
+  </header>
+
+  <main class="editor-layout">
+    <section class="editor-pane" aria-labelledby="edit-heading">
+      <div class="pane-head">
+        <h2 id="edit-heading">编辑草稿</h2>
+        <label class="field group-field">
+          <span>所属分组</span>
+          <select id="card-select" aria-label="选择要编辑的公告卡"></select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>标题</span>
+        <input id="title-input" type="text" maxlength="200" autocomplete="off"
+               placeholder="例如：今日早餐供应">
+      </label>
+
+      <label class="field">
+        <span>正文（富文本）</span>
+        <textarea id="body-input" rows="14" spellcheck="false"
+                  placeholder="支持段落、列表、强调，以及到本站补充说明的链接"></textarea>
+      </label>
+
+      <div class="editor-actions">
+        <button id="save-btn" type="button" class="primary">保存草稿</button>
+        <span id="editor-status" class="status-line" role="status"></span>
+      </div>
+
+      <details class="help">
+        <summary>允许的内容</summary>
+        <p>仅支持标题、段落、列表、强调（<code>em</code>/<code>strong</code>），以及指向本站补充说明的链接（如 <code>/notes/allergen</code>）。空表单、按钮、外站导航、脚本等结构在显示时会变为不可交互，但相邻普通文字仍可读。</p>
+      </details>
+    </section>
+
+    <section class="preview-pane" aria-labelledby="preview-heading">
+      <div class="pane-head">
+        <h2 id="preview-heading">预览（与终端一致的<abbr title="-sanitize">净化</abbr>结果）</h2>
+        <span class="badge" id="preview-badge">草稿</span>
+      </div>
+      <div id="preview" class="preview-surface" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/editor/editor.js"></script>
+</body>
+</html>

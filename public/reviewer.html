@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社区餐站 · 值班员审批</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="page-reviewer">
+  <header class="topbar">
+    <h1>值班员 · 批次审批</h1>
+    <nav class="surface-nav" aria-label="演示界面">
+      <a href="/editor.html">编排员</a>
+      <a href="/reviewer.html" aria-current="page">值班员</a>
+      <a href="/terminal.html">终端</a>
+    </nav>
+  </header>
+
+  <main class="reviewer-layout">
+    <section class="queue-pane" aria-labelledby="queue-heading">
+      <div class="pane-head">
+        <h2 id="queue-heading">待审批公告</h2>
+        <label class="field group-field">
+          <span>分组</span>
+          <select id="group-filter" aria-label="按分组筛选"></select>
+        </label>
+      </div>
+
+      <div class="batch-toolbar">
+        <label class="check-all">
+          <input id="select-all" type="checkbox" aria-label="全选当前列表">
+          <span>全选本组</span>
+        </label>
+        <button id="approve-btn" type="button" class="primary">批准所选批次</button>
+        <span id="reviewer-status" class="status-line" role="status"></span>
+      </div>
+
+      <ul id="queue" class="queue-list" aria-live="polite"></ul>
+    </section>
+
+    <section class="preview-pane" aria-labelledby="preview-heading">
+      <div class="pane-head">
+        <h2 id="preview-heading">审批预览</h2>
+        <span class="badge" id="preview-badge">未选择</span>
+      </div>
+      <div id="preview" class="preview-surface" aria-live="polite"></div>
+      <p class="hint">预览与终端使用同一净化与渲染逻辑，所见即终端最终显示。</p>
+    </section>
+  </main>
+
+  <script type="module" src="/reviewer/reviewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "meal-station-terminal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Community meal station approval, offline terminal, and safe rich-text demo",
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node test/e2e.mjs",
+    "measure": "node tools/measure.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>社区餐站 · 点餐终端</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="manifest" href="/terminal/manifest.webmanifest">
+</head>
+<body class="page-terminal">
+  <header class="topbar terminal-bar">
+    <div class="terminal-title">
+      <h1>社区餐站 · 点餐屏</h1>
+      <p class="terminal-meta">
+        <span id="connectivity" class="chip" data-online="false">网络</span>
+        <span class="chip">分组 <strong id="confirm-group">—</strong></span>
+        <span id="status" class="chip status" data-state="boot" role="status">启动中</span>
+      </p>
+    </div>
+    <nav class="surface-nav" aria-label="演示界面">
+      <a href="/editor.html">编排员</a>
+      <a href="/reviewer.html">值班员</a>
+      <a href="/terminal.html" aria-current="page">终端</a>
+    </nav>
+  </header>
+
+  <section class="operator-bar" aria-label="终端操作">
+    <label class="field inline">
+      <span>切换分组</span>
+      <select id="group-select" aria-label="选择要确认切换的分组"></select>
+    </label>
+    <button id="switch-btn" type="button" class="primary">确认切换</button>
+    <button id="refresh-btn" type="button">刷新</button>
+    <span id="source" class="status-line" data-source="">尚未显示</span>
+  </section>
+
+  <main class="board-wrap">
+    <div id="placeholder" class="placeholder">
+      <p id="placeholder-text">正在启动…</p>
+    </div>
+    <div id="board" class="board" aria-live="polite" hidden></div>
+  </main>
+
+  <footer class="terminal-footer">
+    <span>仅显示已批准且属于本机当前分组的公告。合法同站链接可打开补充说明。</span>
+  </footer>
+
+  <script type="module" src="/terminal/terminal.js"></script>
+</body>
+</html>

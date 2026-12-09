@@ -1,0 +1,10 @@
+{
+  "name": "社区餐站点餐终端",
+  "short_name": "餐站终端",
+  "start_url": "/terminal.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": []
+}
